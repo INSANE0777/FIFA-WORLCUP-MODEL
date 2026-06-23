@@ -1,0 +1,123 @@
+{
+  "tournament": "FIFA World Cup 2026",
+  "hosts": ["USA", "Mexico", "Canada"],
+  "dates": "June 11 - July 19, 2026",
+  "total_teams": 48,
+  "total_groups": 12,
+  "format": {
+    "group_stage": "12 groups of 4, round-robin",
+    "advancement": "Top 2 from each group + 8 best third-placed teams advance to Round of 32",
+    "knockout": "Round of 32 → Round of 16 → Quarter-finals → Semi-finals → Final",
+    "total_matches": 104
+  },
+  "groups": {
+    "A": {
+      "group_id": "A",
+      "teams": [
+        {"pos": "A1", "team": "Mexico", "fifa_rank": 15, "confederation": "CONCACAF", "pot": 1, "host": true},
+        {"pos": "A2", "team": "South Africa", "fifa_rank": 61, "confederation": "CAF", "pot": 3},
+        {"pos": "A3", "team": "South Korea", "fifa_rank": 22, "confederation": "AFC", "pot": 2},
+        {"pos": "A4", "team": "Czech Republic", "fifa_rank": null, "confederation": "UEFA", "pot": 4, "qualified_via": "UEFA Playoff Path D"}
+      ]
+    },
+    "B": {
+      "group_id": "B",
+      "teams": [
+        {"pos": "B1", "team": "Canada", "fifa_rank": 27, "confederation": "CONCACAF", "pot": 1, "host": true},
+        {"pos": "B2", "team": "Bosnia and Herzegovina", "fifa_rank": null, "confederation": "UEFA", "pot": 4, "qualified_via": "UEFA Playoff Path A"},
+        {"pos": "B3", "team": "Qatar", "fifa_rank": 51, "confederation": "AFC", "pot": 3},
+        {"pos": "B4", "team": "Switzerland", "fifa_rank": 17, "confederation": "UEFA", "pot": 2}
+      ]
+    },
+    "C": {
+      "group_id": "C",
+      "teams": [
+        {"pos": "C1", "team": "Brazil", "fifa_rank": 5, "confederation": "CONMEBOL", "pot": 1},
+        {"pos": "C2", "team": "Morocco", "fifa_rank": 11, "confederation": "CAF", "pot": 2},
+        {"pos": "C3", "team": "Haiti", "fifa_rank": 84, "confederation": "CONCACAF", "pot": 4},
+        {"pos": "C4", "team": "Scotland", "fifa_rank": 36, "confederation": "UEFA", "pot": 3}
+      ]
+    },
+    "D": {
+      "group_id": "D",
+      "teams": [
+        {"pos": "D1", "team": "USA", "fifa_rank": 14, "confederation": "CONCACAF", "pot": 1, "host": true},
+        {"pos": "D2", "team": "Paraguay", "fifa_rank": 39, "confederation": "CONMEBOL", "pot": 3},
+        {"pos": "D3", "team": "Australia", "fifa_rank": 26, "confederation": "AFC", "pot": 2},
+        {"pos": "D4", "team": "Türkiye", "fifa_rank": null, "confederation": "UEFA", "pot": 4, "qualified_via": "UEFA Playoff"}
+      ]
+    },
+    "E": {
+      "group_id": "E",
+      "teams": [
+        {"pos": "E1", "team": "Germany", "fifa_rank": 9, "confederation": "UEFA", "pot": 1},
+        {"pos": "E2", "team": "Curaçao", "fifa_rank": 82, "confederation": "CONCACAF", "pot": 4},
+        {"pos": "E3", "team": "Ivory Coast", "fifa_rank": 42, "confederation": "CAF", "pot": 3},
+        {"pos": "E4", "team": "Ecuador", "fifa_rank": 23, "confederation": "CONMEBOL", "pot": 2}
+      ]
+    },
+    "F": {
+      "group_id": "F",
+      "teams": [
+        {"pos": "F1", "team": "Netherlands", "fifa_rank": 7, "confederation": "UEFA", "pot": 1},
+        {"pos": "F2", "team": "Japan", "fifa_rank": 18, "confederation": "AFC", "pot": 2},
+        {"pos": "F3", "team": "Sweden", "fifa_rank": null, "confederation": "UEFA", "pot": 4, "qualified_via": "UEFA Playoff"},
+        {"pos": "F4", "team": "Tunisia", "fifa_rank": 40, "confederation": "CAF", "pot": 3}
+      ]
+    },
+    "G": {
+      "group_id": "G",
+      "teams": [
+        {"pos": "G1", "team": "Belgium", "fifa_rank": 8, "confederation": "UEFA", "pot": 1},
+        {"pos": "G2", "team": "Egypt", "fifa_rank": 34, "confederation": "CAF", "pot": 3},
+        {"pos": "G3", "team": "Iran", "fifa_rank": 20, "confederation": "AFC", "pot": 2},
+        {"pos": "G4", "team": "New Zealand", "fifa_rank": 86, "confederation": "OFC", "pot": 4}
+      ]
+    },
+    "H": {
+      "group_id": "H",
+      "teams": [
+        {"pos": "H1", "team": "Spain", "fifa_rank": 1, "confederation": "UEFA", "pot": 1},
+        {"pos": "H2", "team": "Cape Verde", "fifa_rank": 68, "confederation": "CAF", "pot": 4},
+        {"pos": "H3", "team": "Saudi Arabia", "fifa_rank": 60, "confederation": "AFC", "pot": 3},
+        {"pos": "H4", "team": "Uruguay", "fifa_rank": 16, "confederation": "CONMEBOL", "pot": 2}
+      ]
+    },
+    "I": {
+      "group_id": "I",
+      "teams": [
+        {"pos": "I1", "team": "France", "fifa_rank": 3, "confederation": "UEFA", "pot": 1},
+        {"pos": "I2", "team": "Senegal", "fifa_rank": 19, "confederation": "CAF", "pot": 2},
+        {"pos": "I3", "team": "Iraq", "fifa_rank": null, "confederation": "AFC", "pot": 4, "qualified_via": "Inter-confederation Playoff"},
+        {"pos": "I4", "team": "Norway", "fifa_rank": 29, "confederation": "UEFA", "pot": 3}
+      ]
+    },
+    "J": {
+      "group_id": "J",
+      "teams": [
+        {"pos": "J1", "team": "Argentina", "fifa_rank": 2, "confederation": "CONMEBOL", "pot": 1},
+        {"pos": "J2", "team": "Algeria", "fifa_rank": 35, "confederation": "CAF", "pot": 3},
+        {"pos": "J3", "team": "Austria", "fifa_rank": 24, "confederation": "UEFA", "pot": 2},
+        {"pos": "J4", "team": "Jordan", "fifa_rank": 66, "confederation": "AFC", "pot": 4}
+      ]
+    },
+    "K": {
+      "group_id": "K",
+      "teams": [
+        {"pos": "K1", "team": "Portugal", "fifa_rank": 6, "confederation": "UEFA", "pot": 1},
+        {"pos": "K2", "team": "DR Congo", "fifa_rank": null, "confederation": "CAF", "pot": 4, "qualified_via": "Inter-confederation Playoff"},
+        {"pos": "K3", "team": "Uzbekistan", "fifa_rank": 50, "confederation": "AFC", "pot": 3},
+        {"pos": "K4", "team": "Colombia", "fifa_rank": 13, "confederation": "CONMEBOL", "pot": 2}
+      ]
+    },
+    "L": {
+      "group_id": "L",
+      "teams": [
+        {"pos": "L1", "team": "England", "fifa_rank": 4, "confederation": "UEFA", "pot": 1},
+        {"pos": "L2", "team": "Croatia", "fifa_rank": 10, "confederation": "UEFA", "pot": 2},
+        {"pos": "L3", "team": "Ghana", "fifa_rank": 72, "confederation": "CAF", "pot": 4},
+        {"pos": "L4", "team": "Panama", "fifa_rank": 30, "confederation": "CONCACAF", "pot": 3}
+      ]
+    }
+  }
+}

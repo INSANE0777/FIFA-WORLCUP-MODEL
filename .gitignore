@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data files (too large for git, use .gitignore but keep structure)
+data/raw/*.csv
+data/raw/*.json
+data/processed/*.csv
+data/models/*.pkl
+data/predictions/*.json
+data/predictions/*.csv
+
+# Keep the directory structure
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/models/.gitkeep
+!data/predictions/.gitkeep
+
+# Soccerdata cache
+soccerdata/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Pi internal
+.pi/
+downloaded_files/driver_fixing.lock

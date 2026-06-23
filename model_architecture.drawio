@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="World Cup 2026 Model" id="diagram1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="World Cup 2026 Predictor - Model Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#1a1a2e;" vertex="1" parent="1">
+          <mxGeometry x="500" y="10" width="500" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_header" value="1. Data Collection" style="text;html=1;align=center;fontSize=16;fontStyle=1;fontColor=#4472C4;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="60" width="360" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1_box" value="" style="swimlane;startSize=0;html=1;rounded=1;fillColor=#f5f5f5;strokeColor=#cccccc;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="90" width="360" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="ds1" value="International Match Results&#10;(1872-2026, 47K+ matches)&#10;martj42/international_results" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="320" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="ds2" value="FIFA Historical Rankings&#10;(1992-present)&#10;Dato-Futbol/fifa-ranking" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="165" width="320" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="ds3" value="FotMob Squads &amp; Player Stats&#10;(team IDs, squads, ratings)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="320" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="ds4" value="Player Ratings&#10;(FIFA/SoFIFA per-position)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="295" width="320" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc1" value="fetch_international_results.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="320" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sc2" value="fetch_fifa_rankings.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="390" width="320" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="raw1" value="data/raw/&#10;international_results.csv" style="shape=document;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="430" width="150" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="raw2" value="data/raw/&#10;fifa_rankings.csv" style="shape=document;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="200" y="430" width="150" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_header" value="2. Feature Engineering" style="text;html=1;align=center;fontSize=16;fontStyle=1;fontColor=#82B366;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="410" y="60" width="400" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2_box" value="" style="swimlane;startSize=0;html=1;rounded=1;fillColor=#f5f5f5;strokeColor=#cccccc;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="410" y="90" width="400" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="fe1" value="ELO Rating System&#10;(K=30, home_adv=65)&#10;src/features/elo.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="100" width="360" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="fe2" value="Player Feature Aggregation&#10;(position-weighted top-11 avg,&#10;fwd/def/gk ratings)&#10;src/features/player_features.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="165" width="360" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="fe3" value="Form &amp; H2H Pre-computation&#10;(rolling 10-match form,&#10;head-to-head records)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="230" width="360" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="fe4" value="FIFA Rank Lookup&#10;(binary search per date)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="295" width="360" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="proc1" value="data/processed/&#10;elo_history.csv" style="shape=document;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="430" y="350" width="170" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="proc2" value="data/processed/&#10;player_strength.csv" style="shape=document;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="610" y="350" width="170" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="fm" value="Match Feature Matrix&#10;(match_features.csv)&#10;26 features x 47K+ rows" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="400" width="360" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3_header" value="3. XGBoost Model Training" style="text;html=1;align=center;fontSize=16;fontStyle=1;fontColor=#D6B656;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="840" y="60" width="400" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3_box" value="" style="swimlane;startSize=0;html=1;rounded=1;fillColor=#f5f5f5;strokeColor=#cccccc;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="90" width="400" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="tm" value="train_model.py&#10;(build_match_features_fast + train_model)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="860" y="100" width="360" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1" value="XGBClassifier&#10;Outcome Model&#10;(multi:softprob, 3 classes:&#10;home_win / draw / away_win)&#10;n=300, depth=6, lr=0.05" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="150" width="360" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="XGBRegressor&#10;Home Goals Model&#10;(count:poisson)&#10;n=200, depth=5, lr=0.05" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="230" width="360" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3" value="XGBRegressor&#10;Away Goals Model&#10;(count:poisson)&#10;n=200, depth=5, lr=0.05" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="290" width="360" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="sm1" value="outcome_model.pkl" style="shape=document;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="860" y="350" width="170" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="sm2" value="goals_home&#10;_model.pkl" style="shape=document;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="860" y="390" width="170" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="sm3" value="goals_away&#10;_model.pkl" style="shape=document;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="390" width="170" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4_header" value="4. Tournament Simulation" style="text;html=1;align=center;fontSize=16;fontStyle=1;fontColor=#D79B00;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="60" width="380" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4_box" value="" style="swimlane;startSize=0;html=1;rounded=1;fillColor=#f5f5f5;strokeColor=#cccccc;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="90" width="380" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="rs" value="run_simulation.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="100" width="340" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="pf" value="predict_match()&#10;Loads 3 models, predicts probs &amp; goals&#10;for any team pairing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="140" width="340" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="pc" value="Pre-compute all pairings&#10;(48 teams, 2,256 predictions cached)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="195" width="340" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="gj" value="groups.json&#10;(12 groups, 48 teams)" style="shape=document;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="242" width="340" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="gs" value="Group Stage&#10;12 groups x 6 matches = 72 matches&#10;Round-robin, standings&#10;Poisson scoreline sampling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="275" width="340" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="bt" value="Select 8 best&#10;3rd-placed teams" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="340" width="340" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ko" value="Knockout Bracket&#10;R32, R16, QF, SF, Final&#10;(draws, penalties 50/50)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="380" width="340" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="s5_header" value="5. Output" style="text;html=1;align=center;fontSize=16;fontStyle=1;fontColor=#0E8088;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="440" width="380" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="mc" value="Monte Carlo&#10;10,000 simulations&#10;probability per team" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="470" width="340" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1" value="tournament_predictions.json" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="530" width="340" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="tournament_predictions.csv" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#b0e3e6;strokeColor=#0e8088;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="575" width="340" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="ds1" target="sc1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="ds2" target="sc2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="ds3" target="sc1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="ds4" target="sc1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="sc1" target="raw1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="sc2" target="raw2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="results" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="raw1" target="fe1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="results" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="raw1" target="fe3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="rankings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="raw2" target="fe4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" value="squads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="ds3" target="fe2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" value="ratings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="ds4" target="fe2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="fe1" target="proc1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="fe2" target="proc2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="proc1" target="fm"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="proc2" target="fm"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="fe3" target="fm"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="fe4" target="fm"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e18" value="26 features" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="fm" target="tm"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="tm" target="m1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="tm" target="m2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="tm" target="m3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="m1" target="sm1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e23" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="m2" target="sm2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e24" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="m3" target="sm3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e25" value="load" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="sm1" target="pf"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e26" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="sm2" target="pf"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e27" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="sm3" target="pf"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="pf" target="pc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e29" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="pc" target="gs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e30" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="gj" target="gs"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e31" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="gs" target="bt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e32" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="bt" target="ko"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e33" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="ko" target="mc"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="mc" target="r1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e35" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="mc" target="r2"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,122 @@
+{
+  "data_sources": {
+    "international_results": {
+      "primary": {
+        "name": "Kaggle: international-football-results-from-1872-to-2017",
+        "url": "https://www.kaggle.com/datasets/martj42/international-football-results-from-1872-to-2017",
+        "github_source": "https://github.com/martj42/international_results",
+        "format": "CSV",
+        "cost": "free",
+        "records": "49,000+ matches (1872 to 2026)",
+        "fields": ["date", "home_team", "away_team", "home_score", "away_score", "tournament", "city", "country", "neutral"],
+        "notes": "Continuously updated. Includes friendlies, qualifiers, World Cup, continental championships."
+      },
+      "mirror": {
+        "name": "openfootball/internationals",
+        "url": "https://github.com/openfootball/internationals",
+        "format": "Football.TXT (split by tournament/year)",
+        "cost": "free"
+      }
+    },
+    "fifa_rankings": {
+      "name": "GitHub: martj42/fifa_ranking",
+      "url": "https://github.com/martj42/fifa_ranking",
+      "format": "CSV",
+      "cost": "free",
+      "fields": ["rank", "country_abrv", "country_full", "total_points", "previous_points", "rank_change", "rank_date"],
+      "notes": "Historical FIFA rankings from 1992 to present"
+    },
+    "player_ratings": {
+      "sofifa": {
+        "name": "SoFIFA API",
+        "url": "https://sofifa.com/document",
+        "base_url": "https://api.sofifa.net",
+        "cost": "free",
+        "rate_limit": "60 requests/minute",
+        "endpoints": {
+          "player_details": "GET /player/{id}",
+          "player_stats": "GET /player/{id}/stats",
+          "search": "GET /players?keyword={name}"
+        },
+        "data": "FIFA game ratings, attributes (pace, shooting, passing, dribbling, defending, physical), position, club, nation"
+      },
+      "fbref": {
+        "name": "FBref (via soccerdata Python library)",
+        "url": "https://fbref.com",
+        "library": "pip install soccerdata",
+        "cost": "free (scrape)",
+        "data": "Advanced stats: xG, xA, shots, passes, progressive passes, tackles, interceptions, minutes played",
+        "coverage": "Top European leagues + MLS + more"
+      },
+      "football_data_org": {
+        "name": "football-data.org API",
+        "url": "https://www.football-data.org/documentation/api",
+        "base_url": "https://api.football-data.org/v4",
+        "cost": "free tier available",
+        "rate_limit": "10 requests/minute (free), 30/min (standard)",
+        "endpoints": ["/areas", "/competitions", "/matches", "/teams", "/persons"],
+        "data": "Match results, standings, squads, persons"
+      },
+      "fotmob": {
+        "name": "FotMob API",
+        "url": "https://www.fotmob.com/api/data/playerData?id={player_id}",
+        "cost": "free",
+        "rate_limit": "no auth required, be respectful",
+        "data": "Player stats (goals, assists, xG, xA, match rating), market values, career history, squad data",
+        "notes": "Squad page: https://www.fotmob.com/teams/{id}/squad/{slug} for player IDs"
+      },
+      "sofascore": {
+        "name": "SofaScore (via soccerdata)",
+        "url": "https://www.sofascore.com",
+        "library": "soccerdata (Sofascore module)",
+        "cost": "free (scrape)",
+        "data": "Match ratings, player grades per match"
+      }
+    },
+    "recommended_all_in_one": {
+      "name": "soccerdata Python library",
+      "install": "pip install soccerdata",
+      "docs": "https://soccerdata.readthedocs.io/en/stable/reference/",
+      "modules": ["FBref", "Sofascore", "SoFIFA", "MatchHistory", "ClubElo"],
+      "notes": "Best single library to pull player + club + match data from multiple sources"
+    }
+  },
+  "prediction_model_options": [
+    {
+      "model": "ELO Ratings",
+      "description": "Derive team ELO from 1872-2026 international results, convert to win probability",
+      "difficulty": "Low",
+      "data_needed": "International results only"
+    },
+    {
+      "model": "Poisson Regression",
+      "description": "Predict expected goals for each team based on attack/defense strength",
+      "difficulty": "Medium",
+      "data_needed": "International results + FIFA rankings"
+    },
+    {
+      "model": "Dixon-Coles",
+      "description": "Enhanced Poisson model that adjusts for low-scoring game probabilities",
+      "difficulty": "Medium",
+      "data_needed": "International results + FIFA rankings"
+    },
+    {
+      "model": "Player-Weighted ELO",
+      "description": "Adjust team ELO by squad player ratings from SoFIFA",
+      "difficulty": "Medium",
+      "data_needed": "International results + player ratings"
+    },
+    {
+      "model": "Monte Carlo Simulation",
+      "description": "Run 10,000+ full tournament simulations to get win probabilities per team",
+      "difficulty": "Medium",
+      "data_needed": "Any match prediction model + tournament structure"
+    },
+    {
+      "model": "Gradient Boosting (XGBoost/LightGBM)",
+      "description": "ML model combining ELO, form, player ratings, H2H, group difficulty",
+      "difficulty": "High",
+      "data_needed": "All data sources combined"
+    }
+  ]
+}
